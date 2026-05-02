@@ -242,28 +242,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Social rail — 44×44 touch targets */}
-      <motion.nav
-        aria-label="Social links"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="hidden lg:flex fixed left-6 bottom-0 flex-col items-center gap-2 z-20"
-      >
-        <div className="w-px h-20 bg-border/40" />
-        {socials.map(({ icon: Icon, label, href }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            className="w-11 h-11 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors hover:-translate-y-0.5 duration-200 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Icon className="w-4 h-4" />
-          </a>
-        ))}
-        <div className="w-px h-20 bg-border/40" />
-      </motion.nav>
-
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
