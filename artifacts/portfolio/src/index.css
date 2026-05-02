@@ -78,12 +78,12 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 224 15% 6%;
+  --background: 0 0% 2%;
   --foreground: 210 40% 96%;
-  --border: 224 12% 14%;
-  --card: 224 12% 10%;
+  --border: 224 10% 12%;
+  --card: 224 8% 5%;
   --card-foreground: 210 40% 96%;
-  --card-border: 224 12% 16%;
+  --card-border: 224 8% 10%;
   --sidebar: 224 12% 10%;
   --sidebar-foreground: 210 40% 96%;
   --sidebar-border: 224 12% 16%;
@@ -146,12 +146,12 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 224 15% 6%;
+  --background: 0 0% 2%;
   --foreground: 210 40% 96%;
-  --border: 224 12% 14%;
-  --card: 224 12% 10%;
+  --border: 224 10% 12%;
+  --card: 224 8% 5%;
   --card-foreground: 210 40% 96%;
-  --card-border: 224 12% 16%;
+  --card-border: 224 8% 10%;
   --sidebar: 224 12% 10%;
   --sidebar-foreground: 210 40% 96%;
   --sidebar-border: 224 12% 16%;
@@ -189,11 +189,13 @@
   }
   * {
     @apply border-border;
+    cursor: none !important;
   }
   body {
     @apply font-sans antialiased bg-background text-foreground relative;
-    /* subtle noise via dot grid as requested */
-    background-image: radial-gradient(circle, hsl(var(--primary)/0.15) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-color: #050505;
+    background-image: radial-gradient(circle, rgba(139,92,246,0.12) 1px, transparent 1px);
+    background-size: 30px 30px;
+    cursor: none;
   }
 }
