@@ -25,3 +25,16 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Portfolio (`artifacts/portfolio`)
+
+- **Brand**: AlphaD | **Full name**: Anh Duy
+- **Fonts**: Space Grotesk (display) · DM Sans (body) · Fira Code (mono)
+- **Theme**: Void Purple — `#050505` bg, `#8b5cf6` primary
+- **Social config**: `artifacts/portfolio/src/config/socials.ts` — fill in `href` to activate each platform
+
+## GitHub Integration
+
+The user dismissed the Replit GitHub connector OAuth flow. To connect GitHub for commits/pushes in a future session, either:
+1. Re-run `proposeIntegration("connector:ccfg_github_01K4B9XD3VRVD2F99YM91YTCAF")` and complete the OAuth flow, or
+2. Ask the user for a GitHub Personal Access Token and store it as a secret (`GITHUB_TOKEN`), then use it with `git remote set-url origin https://$GITHUB_TOKEN@github.com/<repo>.git`
