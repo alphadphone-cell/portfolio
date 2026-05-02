@@ -87,7 +87,7 @@ export function Bento() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <p className="font-mono text-[11px] tracking-[0.35em] text-primary/70 uppercase mb-3">
+          <p className="font-mono text-[11px] tracking-[0.35em] text-primary uppercase mb-3">
             Core Stack
           </p>
           <h2
@@ -245,7 +245,7 @@ export function Bento() {
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-mono text-[11px] text-primary/70 tracking-[0.3em] uppercase mb-1">
+              <p className="font-mono text-[11px] text-primary tracking-[0.3em] uppercase mb-1">
                 Community
               </p>
               <h3 className="text-xl font-bold text-foreground mb-1"
@@ -298,7 +298,7 @@ export function Bento() {
             >
               "Ship fast, iterate faster, never compromise on quality."
             </blockquote>
-            <p className="font-mono text-[11px] text-primary/60 tracking-widest uppercase">
+            <p className="font-mono text-[11px] text-muted-foreground tracking-widest uppercase">
               — Engineering Philosophy
             </p>
           </BentoCard>

@@ -92,8 +92,11 @@ export function Experience() {
                   className="relative md:flex items-center justify-between group"
                 >
                   {/* Timeline dot */}
-                  <div className={`absolute left-[-45px] md:left-1/2 w-10 h-10 -ml-[4px] md:-ml-0 rounded-full bg-background border-2 ${exp.color} md:-translate-x-1/2 z-10 flex items-center justify-center font-bold transition-all duration-300 group-hover:scale-110 shadow-lg`}>
-                    <span className="text-sm">{exp.initial}</span>
+                  <div
+                    className={`absolute left-[-45px] md:left-1/2 w-10 h-10 -ml-[4px] md:-ml-0 rounded-full bg-background border-2 ${exp.color} md:-translate-x-1/2 z-10 flex items-center justify-center font-bold transition-all duration-300 group-hover:scale-110 shadow-lg`}
+                    aria-label={exp.company}
+                  >
+                    <span aria-hidden="true" className="text-sm">{exp.initial}</span>
                   </div>
 
                   {/* Content */}

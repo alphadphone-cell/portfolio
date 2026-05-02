@@ -69,7 +69,7 @@ export function Navbar() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8" aria-label="Primary navigation">
-            <ol className="flex items-center gap-8 m-0 p-0 list-none">
+            <ul className="flex items-center gap-8 m-0 p-0 list-none">
               {links.map((link, i) => (
                 <motion.li
                   key={link.name}
@@ -90,7 +90,7 @@ export function Navbar() {
                   </a>
                 </motion.li>
               ))}
-            </ol>
+            </ul>
 
             <motion.div
               initial={{ opacity: 0, y: -10 }}

@@ -210,6 +210,7 @@ export function Hero() {
           >
             <span>{displayText}</span>
             <span
+              aria-hidden="true"
               className="inline-block w-[3px] h-[0.8em] bg-primary ml-1 align-middle rounded-full"
               style={{ animation: prefersReduced ? "none" : "blink 1s step-end infinite" }}
             />

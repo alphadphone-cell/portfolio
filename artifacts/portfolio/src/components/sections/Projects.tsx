@@ -88,7 +88,8 @@ function ProjectCard({ project, index }: { project: typeof projects[0], index: n
 
         <div className="flex justify-between items-center mb-8 relative z-10" style={{ transform: "translateZ(30px)" }}>
           <div className="text-primary flex items-center gap-4">
-            <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+            <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`proj-icon-${index}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+              <title id={`proj-icon-${index}`}>Project folder</title>
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
             </svg>
             {index === 0 && (
@@ -96,11 +97,11 @@ function ProjectCard({ project, index }: { project: typeof projects[0], index: n
             )}
           </div>
           <div className="flex gap-4 items-center">
-            <a href={project.github} className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub Link">
-              <Github className="w-5 h-5" />
+            <a href={project.github} className="w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label={`${project.title} on GitHub`}>
+              <Github className="w-5 h-5" aria-hidden="true" />
             </a>
-            <a href={project.external} className="text-muted-foreground hover:text-primary transition-colors" aria-label="External Link">
-              <ExternalLink className="w-5 h-5" />
+            <a href={project.external} className="w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label={`${project.title} live demo`}>
+              <ExternalLink className="w-5 h-5" aria-hidden="true" />
             </a>
           </div>
         </div>
