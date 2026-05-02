@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Bento />
         <Marquee />

@@ -49,6 +49,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <CursorProvider>
+          <a href="#main-content" className="skip-link">Skip to content</a>
           <CustomCursor />
           <CursorToggle />
           <Preloader onComplete={() => setPreloaderDone(true)} />
