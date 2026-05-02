@@ -6,6 +6,8 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import { Preloader } from "@/components/Preloader";
 import { CustomCursor } from "@/components/CustomCursor";
+import { CursorToggle } from "@/components/CursorToggle";
+import { CursorProvider } from "@/context/CursorContext";
 import { useState, useEffect } from "react";
 import Lenis from "lenis";
 
@@ -46,17 +48,20 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CustomCursor />
-        <Preloader onComplete={() => setPreloaderDone(true)} />
-        <div
-          className="transition-opacity duration-500"
-          style={{ opacity: preloaderDone ? 1 : 0 }}
-        >
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-        </div>
-        <Toaster />
+        <CursorProvider>
+          <CustomCursor />
+          <CursorToggle />
+          <Preloader onComplete={() => setPreloaderDone(true)} />
+          <div
+            className="transition-opacity duration-500"
+            style={{ opacity: preloaderDone ? 1 : 0 }}
+          >
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+          </div>
+          <Toaster />
+        </CursorProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -1,7 +1,9 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useCursor } from "@/context/CursorContext";
 
 export function CustomCursor() {
+  const { enabled } = useCursor();
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
   const [isHovering, setIsHovering] = useState(false);
@@ -16,6 +18,8 @@ export function CustomCursor() {
   const trailY = useSpring(mouseY, trailSpring);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -44,46 +48,39 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
       document.documentElement.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [enabled, mouseX, mouseY, isVisible]);
 
   return (
-    <>
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[99999] rounded-full mix-blend-difference"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{ opacity: isVisible ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
-      >
-        <motion.div
-          className="rounded-full bg-white"
-          animate={{
-            width: isHovering ? 52 : 10,
-            height: isHovering ? 52 : 10,
-          }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-        />
-      </motion.div>
+    <AnimatePresence>
+      {enabled && (
+        <>
+          <motion.div
+            key="cursor-dot"
+            className="fixed top-0 left-0 pointer-events-none z-[99999] rounded-full mix-blend-difference"
+            style={{ x: cursorX, y: cursorY, translateX: "-50%", translateY: "-50%" }}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: isVisible ? 1 : 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              className="rounded-full bg-white"
+              animate={{ width: isHovering ? 52 : 10, height: isHovering ? 52 : 10 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            />
+          </motion.div>
 
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[99998] rounded-full border border-white/30"
-        style={{
-          x: trailX,
-          y: trailY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          opacity: isVisible && !isHovering ? 0.6 : 0,
-          width: 28,
-          height: 28,
-        }}
-        transition={{ duration: 0.2 }}
-      />
-    </>
+          <motion.div
+            key="cursor-ring"
+            className="fixed top-0 left-0 pointer-events-none z-[99998] rounded-full border border-white/30"
+            style={{ x: trailX, y: trailY, translateX: "-50%", translateY: "-50%", width: 28, height: 28 }}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: isVisible && !isHovering ? 0.6 : 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0 }}
+            transition={{ duration: 0.2 }}
+          />
+        </>
+      )}
+    </AnimatePresence>
   );
 }
