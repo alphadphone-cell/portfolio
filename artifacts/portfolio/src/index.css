@@ -189,6 +189,9 @@
   }
   * {
     @apply border-border;
+  }
+  html.custom-cursor,
+  html.custom-cursor * {
     cursor: none !important;
   }
   body {
@@ -196,6 +199,5 @@
     background-color: #050505;
     background-image: radial-gradient(circle, rgba(139,92,246,0.12) 1px, transparent 1px);
     background-size: 30px 30px;
-    cursor: none;
   }
 }

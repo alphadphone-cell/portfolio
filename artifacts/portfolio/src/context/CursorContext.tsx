@@ -23,13 +23,15 @@ export function CursorProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem("custom-cursor", String(enabled));
     if (enabled) {
-      document.documentElement.style.cursor = "none";
-      document.body.style.cursor = "none";
+      document.documentElement.classList.add("custom-cursor");
     } else {
-      document.documentElement.style.cursor = "";
-      document.body.style.cursor = "";
+      document.documentElement.classList.remove("custom-cursor");
     }
   }, [enabled]);
+
+  useEffect(() => {
+    document.documentElement.classList.add("custom-cursor");
+  }, []);
 
   const toggle = () => setEnabled((prev) => !prev);
 
