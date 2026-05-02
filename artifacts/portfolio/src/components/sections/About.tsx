@@ -24,6 +24,20 @@ export function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           <div className="lg:col-span-7 space-y-6 text-lg text-muted-foreground leading-relaxed">
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 pb-8 border-b border-border/50"
+            >
+              <div><div className="text-2xl font-bold text-foreground">8+</div><div className="text-sm font-mono mt-1">Years Experience</div></div>
+              <div><div className="text-2xl font-bold text-foreground">50+</div><div className="text-sm font-mono mt-1">Projects</div></div>
+              <div><div className="text-2xl font-bold text-foreground">10K+</div><div className="text-sm font-mono mt-1">GitHub Stars</div></div>
+              <div><div className="text-2xl font-bold text-foreground">4</div><div className="text-sm font-mono mt-1">Companies</div></div>
+            </motion.div>
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -57,17 +71,17 @@ export function About() {
               className="pt-8"
             >
               <p className="mb-4">Here are a few technologies I've been working with recently:</p>
-              <ul className="grid grid-cols-2 gap-3 font-mono text-sm">
+              <ul className="flex flex-wrap gap-3">
                 {skills.map((skill, index) => (
                   <motion.li
                     key={skill}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.5 + index * 0.05 }}
-                    className="flex items-center gap-2 text-foreground"
+                    className="border border-primary/30 bg-primary/5 text-foreground hover:bg-primary/15 hover:border-primary hover:text-primary transition-colors text-sm font-mono px-3 py-1 rounded-sm cursor-default"
                   >
-                    <span className="text-primary">▹</span> {skill}
+                    {skill}
                   </motion.li>
                 ))}
               </ul>
@@ -81,10 +95,11 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="relative w-full max-w-md mx-auto aspect-[4/5] z-10">
-              <div className="absolute inset-0 bg-primary/20 mix-blend-multiply group-hover:bg-transparent transition-colors duration-500 z-20" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary to-accent opacity-50 grayscale group-hover:grayscale-0 transition-all duration-500 z-10" />
-              <div className="absolute inset-0 border-2 border-primary translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500 -z-10" />
+            <div className="relative w-full max-w-md mx-auto aspect-square z-10">
+              <div className="absolute inset-0 bg-muted/30 grayscale filter transition-all duration-500 group-hover:grayscale-0 flex items-center justify-center rounded-sm">
+                <span className="text-8xl font-black text-muted-foreground/30 tracking-tighter group-hover:text-primary/30 transition-colors">AR</span>
+              </div>
+              <div className="absolute inset-0 border-2 border-primary translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500 -z-10 rounded-sm" />
             </div>
           </motion.div>
         </div>

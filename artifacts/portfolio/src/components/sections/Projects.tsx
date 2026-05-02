@@ -33,7 +33,7 @@ const projects = [
   }
 ];
 
-function ProjectCard({ project }: { project: typeof projects[0] }) {
+function ProjectCard({ project, index }: { project: typeof projects[0], index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -74,13 +74,26 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
       onMouseLeave={handleMouseLeave}
       className="relative h-full"
     >
-      <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none rounded-xl" />
-      <div className="h-full bg-card border border-card-border p-8 rounded-xl flex flex-col shadow-lg transition-colors hover:border-primary/50 relative z-10 group">
-        <div className="flex justify-between items-center mb-8" style={{ transform: "translateZ(30px)" }}>
-          <div className="text-primary">
+      <div 
+        className="h-full bg-card border border-card-border p-8 rounded-xl flex flex-col transition-all duration-300 hover:border-primary/50 relative z-10 group overflow-hidden"
+        style={{
+          boxShadow: "0 4px 6px -1px hsl(var(--background)/0.1)",
+        }}
+      >
+        <div className="absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100 rounded-xl" style={{ boxShadow: "0 0 0 1px hsl(var(--primary)/0.5), 0 0 30px hsl(var(--primary)/0.1) inset" }} />
+        
+        <div className="absolute top-4 right-6 text-8xl font-black text-muted-foreground opacity-5 pointer-events-none select-none z-0">
+          0{index + 1}
+        </div>
+
+        <div className="flex justify-between items-center mb-8 relative z-10" style={{ transform: "translateZ(30px)" }}>
+          <div className="text-primary flex items-center gap-4">
             <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
             </svg>
+            {index === 0 && (
+              <span className="text-xs font-mono px-2 py-1 bg-primary/10 text-primary border border-primary/20 rounded-sm">Featured</span>
+            )}
           </div>
           <div className="flex gap-4 items-center">
             <a href={project.github} className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub Link">
@@ -92,16 +105,18 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors" style={{ transform: "translateZ(40px)" }}>
+        <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors relative z-10" style={{ transform: "translateZ(40px)" }}>
           {project.title}
         </h3>
-        <div className="text-muted-foreground mb-8 flex-1 leading-relaxed" style={{ transform: "translateZ(20px)" }}>
+        <div className="text-muted-foreground mb-8 flex-1 leading-relaxed relative z-10" style={{ transform: "translateZ(20px)" }}>
           {project.description}
         </div>
 
-        <ul className="flex flex-wrap gap-3 font-mono text-sm text-muted-foreground mt-auto" style={{ transform: "translateZ(10px)" }}>
+        <ul className="flex flex-wrap gap-2 relative z-10" style={{ transform: "translateZ(10px)" }}>
           {project.tech.map((tech) => (
-            <li key={tech}>{tech}</li>
+            <li key={tech} className="border border-primary/30 bg-primary/5 text-foreground hover:bg-primary/15 hover:border-primary hover:text-primary transition-colors text-xs font-mono px-2 py-1 rounded-sm cursor-default">
+              {tech}
+            </li>
           ))}
         </ul>
       </div>
@@ -135,7 +150,7 @@ export function Projects() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} index={i} />
             </motion.div>
           ))}
         </div>

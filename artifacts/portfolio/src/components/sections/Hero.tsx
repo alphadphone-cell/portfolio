@@ -1,14 +1,46 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Github, Linkedin, Twitter } from "lucide-react";
 
 export function Hero() {
   const titles = [
-    "Full Stack Engineer",
-    "Open Source Contributor",
-    "Problem Solver",
-    "Builder of Things",
+    "Full Stack Engineer.",
+    "Open Source Contributor.",
+    "Problem Solver.",
+    "Builder of Things.",
   ];
+
+  const [titleIndex, setTitleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timeout: NodeJS.Timeout;
+    const currentTitle = titles[titleIndex];
+
+    if (isDeleting) {
+      if (displayText.length > 0) {
+        timeout = setTimeout(() => {
+          setDisplayText(currentTitle.substring(0, displayText.length - 1));
+        }, 40);
+      } else {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % titles.length);
+      }
+    } else {
+      if (displayText.length < currentTitle.length) {
+        timeout = setTimeout(() => {
+          setDisplayText(currentTitle.substring(0, displayText.length + 1));
+        }, 70);
+      } else {
+        timeout = setTimeout(() => {
+          setIsDeleting(true);
+        }, 2000);
+      }
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, titleIndex]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -36,27 +68,8 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      <div className="absolute inset-0 z-0">
-        {/* Floating 3D Geometric Shape CSS/SVG */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-10">
-          <motion.div
-            className="w-full h-full"
-            animate={{
-              rotateX: [0, 360],
-              rotateY: [0, 360],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            style={{ transformStyle: "preserve-3d" }}
-          >
-            <div className="absolute inset-0 border-[1px] border-primary/40 rounded-full" style={{ transform: "rotateX(45deg) translateZ(100px)" }} />
-            <div className="absolute inset-0 border-[1px] border-primary/40 rounded-full" style={{ transform: "rotateY(45deg) translateZ(-100px)" }} />
-            <div className="absolute inset-0 border-[1px] border-primary/40 rounded-full" style={{ transform: "rotateZ(45deg) translateZ(100px)" }} />
-          </motion.div>
-        </div>
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(139,92,246,0.15),transparent)]" />
       </div>
 
       <div className="container relative z-10 mx-auto px-6 flex flex-col items-start pt-20">
@@ -71,8 +84,9 @@ export function Hero() {
           <h1 className="text-6xl md:text-8xl font-black tracking-tight text-foreground mb-4">
             Alex Rivera.
           </h1>
-          <h2 className="text-4xl md:text-6xl font-bold text-muted-foreground mb-8">
-            <span className="inline-block min-w-[20ch]">Full Stack Engineer.</span>
+          <h2 className="text-4xl md:text-6xl font-bold text-muted-foreground mb-8 min-h-[1.2em]">
+            <span className="inline-block">{displayText}</span>
+            <span className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle animate-[blink_1s_step-end_infinite]" />
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
             I build exceptional digital experiences that are fast, accessible, and visually compelling. Currently focused on building accessible, human-centered products.
@@ -96,6 +110,41 @@ export function Hero() {
           </div>
         </motion.div>
       </div>
+
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        className="hidden md:flex fixed right-10 bottom-0 flex-col items-center gap-6 z-20"
+      >
+        <div className="w-[1px] h-24 bg-border" />
+        <a href="#" className="text-muted-foreground hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Github className="w-5 h-5" /></a>
+        <a href="#" className="text-muted-foreground hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Linkedin className="w-5 h-5" /></a>
+        <a href="#" className="text-muted-foreground hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Twitter className="w-5 h-5" /></a>
+        <div className="w-[1px] h-24 bg-border" />
+      </motion.div>
+
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="font-mono text-xs text-muted-foreground tracking-widest uppercase">Scroll</span>
+        <motion.div 
+          animate={{ y: [0, 8, 0] }} 
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowRight className="w-4 h-4 text-muted-foreground rotate-90" />
+        </motion.div>
+      </motion.div>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+      `}} />
     </section>
   );
 }

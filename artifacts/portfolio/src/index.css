@@ -5,6 +5,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 2px; }
+
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -187,6 +191,9 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-background text-foreground relative;
+    /* subtle noise via dot grid as requested */
+    background-image: radial-gradient(circle, hsl(var(--primary)/0.15) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }

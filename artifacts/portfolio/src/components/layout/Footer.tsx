@@ -2,24 +2,27 @@ import { Github, Linkedin, Twitter } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="py-8 bg-background border-t border-border mt-20">
-      <div className="container mx-auto px-6 flex flex-col items-center justify-center">
-        <div className="flex gap-6 mb-6">
-          <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
-            <Github className="w-5 h-5" />
-          </a>
-          <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="LinkedIn">
-            <Linkedin className="w-5 h-5" />
-          </a>
-          <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Twitter">
-            <Twitter className="w-5 h-5" />
-          </a>
+    <footer className="relative py-12 bg-background mt-20">
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div className="flex flex-col items-start gap-2">
+          <a href="#hero" className="text-2xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400">AR</a>
+          <p className="text-sm text-muted-foreground">Building exceptional digital experiences.</p>
         </div>
-        <p className="font-mono text-sm text-muted-foreground text-center">
-          <a href="https://github.com/bchiang7/v4" className="hover:text-primary transition-colors">
-            Designed & Built by Alex Rivera
-          </a>
-        </p>
+        <div className="flex flex-wrap justify-center gap-6">
+          <a href="#about" className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors">01. About</a>
+          <a href="#projects" className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors">02. Projects</a>
+          <a href="#experience" className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors">03. Experience</a>
+          <a href="#blog" className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors">05. Blog</a>
+        </div>
+        <div className="flex flex-col items-end gap-4">
+          <div className="flex gap-6">
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub"><Github className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="LinkedIn"><Linkedin className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Twitter"><Twitter className="w-5 h-5" /></a>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground">Designed & Built by Alex Rivera</p>
+        </div>
       </div>
     </footer>
   );
