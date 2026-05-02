@@ -55,9 +55,9 @@ export function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Hello! My name is Alex and I enjoy creating things that live on the internet. My interest
-              in web development started back in 2012 when I decided to try editing custom Tumblr
-              themes — turns out hacking together HTML & CSS taught me a lot about HTML & CSS!
+              Hello! My name is Anh Duy and I enjoy creating things that live on the internet. My interest
+              in software engineering started when I first discovered I could make computers do exactly
+              what I wanted — and I've been obsessed with building ever since.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -114,14 +114,14 @@ export function About() {
             <div
               className="relative w-full max-w-md mx-auto aspect-square z-10"
               role="img"
-              aria-label="Stylised initials AR representing Alex Rivera"
+              aria-label="Stylised initials AD representing Anh Duy"
             >
               <div className="absolute inset-0 bg-muted/30 grayscale filter transition-all duration-500 group-hover:grayscale-0 flex items-center justify-center rounded-sm">
                 <span
                   className="text-8xl font-black text-muted-foreground/30 tracking-tighter group-hover:text-primary/30 transition-colors"
                   aria-hidden="true"
                 >
-                  AR
+                  AD
                 </span>
               </div>
               <div

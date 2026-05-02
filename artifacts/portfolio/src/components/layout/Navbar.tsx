@@ -64,7 +64,7 @@ export function Navbar() {
             className="text-2xl tracking-tighter transition-colors bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-400 focus-visible:outline-2 focus-visible:outline-primary"
             style={{ fontFamily: "var(--app-font-display)", fontWeight: 800 }}
           >
-            AR
+            AlphaD
           </a>
 
           {/* Desktop nav */}

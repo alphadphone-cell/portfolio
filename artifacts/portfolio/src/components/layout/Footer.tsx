@@ -11,8 +11,9 @@ export function Footer() {
           <a
             href="#hero"
             className="text-2xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400"
+            style={{ fontFamily: "var(--app-font-display)" }}
           >
-            AR
+            AlphaD
           </a>
           <p className="text-sm text-muted-foreground">Building exceptional digital experiences.</p>
         </div>
@@ -42,7 +43,7 @@ export function Footer() {
               ))}
             </ul>
           )}
-          <p className="font-mono text-xs text-muted-foreground">Designed & Built by Alex Rivera</p>
+          <p className="font-mono text-xs text-muted-foreground">Designed & Built by Anh Duy</p>
         </div>
 
       </div>

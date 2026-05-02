@@ -92,8 +92,8 @@ export function Contact() {
             <address className="not-italic space-y-6 mb-12">
               <div className="flex items-center gap-4 text-muted-foreground">
                 <Mail className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                <a href="mailto:alex@example.com" className="font-mono hover:text-primary transition-colors">
-                  alex@example.com
+                <a href="mailto:anhd@example.com" className="font-mono hover:text-primary transition-colors">
+                  anhd@example.com
                 </a>
               </div>
               <div className="flex items-center gap-4 text-muted-foreground">

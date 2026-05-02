@@ -97,7 +97,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             transition={{ delay: 0.5 }}
             aria-hidden="true"
           >
-            AR / PORTFOLIO
+            AlphaD / PORTFOLIO
           </motion.div>
         </motion.div>
       )}

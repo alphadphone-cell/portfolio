@@ -195,7 +195,7 @@ export function Hero() {
               letterSpacing: "-0.04em",
             }}
           >
-            Alex Rivera.
+            Anh Duy.
           </h1>
 
           {/* Typing subtitle — Syne */}
